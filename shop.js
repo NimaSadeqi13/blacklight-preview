@@ -1,0 +1,14 @@
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), fa=n=>n.toLocaleString('fa-IR');
+const cards=new Map($$('.item').map(e=>[e.dataset.id,e]));
+const key='blacklight-demo-cart-v1'; let bag={};
+try {const saved=JSON.parse(localStorage.getItem(key));if(saved && typeof saved==='object')for (const id of cards.keys())if(Number.isInteger(saved[id])&&saved[id]>0)bag[id]=Math.min(saved[id],99);}catch{}
+const add=(id,change)=>{if(!cards.has(id))return;const n=Math.min(99,(bag[id]||0)+change);if(n>0)bag[id]=n;else delete bag[id];try{localStorage.setItem(key,JSON.stringify(bag));}catch{}draw();};
+function draw(){const entries=Object.entries(bag);$('#count').textContent=fa(entries.reduce((n,[,q])=>n+q,0));const area=$('#cartLines');area.replaceChildren();if(!entries.length){const p=document.createElement('p');p.textContent='سبد هنوز خالیه.';area.append(p);}for(const [id,q] of entries){const row=document.createElement('div');row.className='cartline';const label=document.createElement('span');label.textContent=cards.get(id).querySelector('h3').textContent+' × '+fa(q);const remove=document.createElement('button');remove.textContent='کم کردن';remove.addEventListener('click',()=>add(id,-1));row.append(label,remove);area.append(row);}}
+let active=null;
+for(const b of $$('[data-filter]'))b.addEventListener('click',()=>{for(const t of $$('[data-filter]'))t.setAttribute('aria-pressed',String(t===b));for(const c of cards.values())c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter;});
+for(const [id,c] of cards)c.querySelector('button').addEventListener('click',()=>{active=id;$('#modalName').textContent=c.querySelector('h3').textContent;$('#modalDesc').textContent=c.querySelector('p').textContent;const media=c.querySelector('.art img, .art svg');$('#modalArt').replaceChildren(...(media?[media.cloneNode(true)]:[]));const svg=$('#modalArt svg');for(const el of (svg?.querySelectorAll('[id]')??[])){const old=el.id;el.id='modal-'+old;for(const node of svg.querySelectorAll('*'))for(const attr of ['fill','filter','stroke'])if(node.getAttribute(attr)==='url(#'+old+')')node.setAttribute(attr,'url(#modal-'+old+')');}$('#source').hidden=!c.dataset.source;if(c.dataset.source)$('#source').href=c.dataset.source;$('#added').textContent='';$('#product').showModal();});
+$('#addCart').addEventListener('click',()=>{add(active,1);$('#added').textContent='به سبد آزمایشی اضافه شد.';});
+$('#openCart').addEventListener('click',()=>{$('#cart').showModal();});
+for(const b of $$('[data-close]'))b.addEventListener('click',()=>document.getElementById(b.dataset.close).close());
+draw();
