@@ -7,3 +7,6 @@ PHP 8.1+: در پوشهٔ پروژه اجرا کنید: `php -S 127.0.0.1:8080` 
 
 ## پیش‌نمایش GitHub Pages
 برای ساخت مجدد نسخهٔ استاتیک از همان PHP، `php index.php > index.html` را اجرا کنید. در Settings → Pages، شاخهٔ main و مسیر /(root) را انتخاب کنید. GitHub فقط HTML/CSS/JS را اجرا می‌کند. این نسخه فقط نمونهٔ رابط است، نه فروشگاه فعال.
+
+
+[مشاهدهٔ پیش‌نمایش امو بلک لایت](https://nimasadeqi13.github.io/blacklight-preview/)
